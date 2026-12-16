@@ -14,6 +14,41 @@
         <testsuite name="Architecture">
             <directory>tests/Architecture</directory>
         </testsuite>
+        <testsuite name="Modules">
+            <directory>modules/activity-comments/tests/Unit</directory>
+            <directory>modules/activity-comments/tests/Feature</directory>
+            <directory>modules/analytics-core/tests/Unit</directory>
+            <directory>modules/analytics-google/tests/Unit</directory>
+            <directory>modules/analytics-google/tests/Feature</directory>
+            <directory>modules/analytics-meta/tests/Unit</directory>
+            <directory>modules/analytics-meta/tests/Feature</directory>
+            <directory>modules/api-access/tests/Unit</directory>
+            <directory>modules/api-access/tests/Feature</directory>
+            <directory>modules/application/tests/Unit</directory>
+            <directory>modules/application/tests/Feature</directory>
+            <directory>modules/audit/tests/Feature</directory>
+            <directory>modules/currency-context/tests/Unit</directory>
+            <directory>modules/currency-context/tests/Feature</directory>
+            <directory>modules/developer-experience/tests/Feature</directory>
+            <directory>modules/feature-flags/tests/Unit</directory>
+            <directory>modules/feature-flags/tests/Feature</directory>
+            <directory>modules/files-media/tests/Feature</directory>
+            <directory>modules/identity-socialstream/tests/Unit</directory>
+            <directory>modules/import-export/tests/Feature</directory>
+            <directory>modules/jetstream-bridge/tests/Feature</directory>
+            <directory>modules/localization-core/tests/Unit</directory>
+            <directory>modules/localization-mymemory/tests/Unit</directory>
+            <directory>modules/localization-mymemory/tests/Feature</directory>
+            <directory>modules/notifications/tests/Feature</directory>
+            <directory>modules/observability/tests/Unit</directory>
+            <directory>modules/observability/tests/Feature</directory>
+            <directory>modules/sessions-devices/tests/Unit</directory>
+            <directory>modules/sessions-devices/tests/Feature</directory>
+            <directory>modules/two-factor-authentication/tests/Unit</directory>
+            <directory>modules/two-factor-authentication/tests/Feature</directory>
+            <directory>modules/users-roles/tests/Feature</directory>
+            <directory>modules/webhooks/tests/Feature</directory>
+        </testsuite>
     </testsuites>
     <!-- The host measures the host. Each package runs and measures itself, against its
          own phpunit.xml and its own coverage threshold — a package's numbers are not
