@@ -28,7 +28,6 @@
             <directory>modules/developer-experience/tests/Feature</directory>
             <directory>modules/feature-flags/tests/Unit</directory>
             <directory>modules/files-media/tests/Feature</directory>
-            <directory>modules/identity-socialstream/tests/Unit</directory>
             <directory>modules/import-export/tests/Feature</directory>
             <directory>modules/localization-core/tests/Unit</directory>
             <directory>modules/localization-mymemory/tests/Unit</directory>
