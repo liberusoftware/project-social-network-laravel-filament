@@ -84,10 +84,9 @@ it('creates, joins, lists, and leaves communities while protecting owners', func
 
     $ownerUser = User::factory()->create();
     $memberUser = User::factory()->create();
+    $this->actingAs($ownerUser);
     $owner = app(GetProfile::class)->forUser($ownerUser->getKey());
     $member = app(GetProfile::class)->forUser($memberUser->getKey());
-
-    $this->actingAs($ownerUser);
 
     expect(fn () => app(CreateCommunity::class)->handle($owner, ['name' => '   ']))
         ->toThrow(InvalidArgumentException::class, 'Community names are required');

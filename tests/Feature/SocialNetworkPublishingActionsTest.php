@@ -20,10 +20,9 @@ it('creates, updates, publishes, lists, and deletes publications with validation
 
     $authorUser = User::factory()->create();
     $viewerUser = User::factory()->create();
+    $this->actingAs($authorUser);
     $author = app(GetProfile::class)->forUser($authorUser->getKey());
     $viewer = app(GetProfile::class)->forUser($viewerUser->getKey());
-
-    $this->actingAs($authorUser);
 
     expect(fn () => app(CreatePublication::class)->handle($author, ['kind' => 'unknown', 'body' => 'Hi']))
         ->toThrow(InvalidArgumentException::class, 'not supported');

@@ -78,10 +78,9 @@ it('indexes discovery resources, searches with visibility checks, and computes t
 
     $ownerUser = User::factory()->create();
     $viewerUser = User::factory()->create();
+    $this->actingAs($ownerUser);
     $owner = app(GetProfile::class)->forUser($ownerUser->getKey());
     $viewer = app(GetProfile::class)->forUser($viewerUser->getKey());
-
-    $this->actingAs($ownerUser);
 
     expect(fn () => app(IndexResource::class)->handle($owner, [
         'resource_type' => '',

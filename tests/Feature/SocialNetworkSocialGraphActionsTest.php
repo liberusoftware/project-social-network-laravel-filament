@@ -29,12 +29,12 @@ it('manages follow, friend lifecycle, visibility, and suggestions', function ():
     $carolUser = User::factory()->create();
     $daveUser = User::factory()->create();
 
+    $this->actingAs($aliceUser);
+
     $alice = app(GetProfile::class)->forUser($aliceUser->getKey());
     $bob = app(GetProfile::class)->forUser($bobUser->getKey());
     $carol = app(GetProfile::class)->forUser($carolUser->getKey());
     $dave = app(GetProfile::class)->forUser($daveUser->getKey());
-
-    $this->actingAs($aliceUser);
 
     $follow = app(CreateRelationship::class)->follow($alice, $bob);
     $sameFollow = app(CreateRelationship::class)->follow($alice, $bob);
@@ -75,10 +75,10 @@ it('manages profile blocks and custom graph lists', function (): void {
     $aliceUser = User::factory()->create();
     $bobUser = User::factory()->create();
 
+    $this->actingAs($aliceUser);
+
     $alice = app(GetProfile::class)->forUser($aliceUser->getKey());
     $bob = app(GetProfile::class)->forUser($bobUser->getKey());
-
-    $this->actingAs($aliceUser);
 
     app(CreateRelationship::class)->follow($alice, $bob);
     $block = app(BlockProfile::class)->handle($alice, $bob);

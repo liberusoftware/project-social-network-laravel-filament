@@ -75,6 +75,8 @@ it('manages team creation, membership assignment, role provisioning, and removal
         ->toThrow(InvalidArgumentException::class, 'not a member');
     expect(fn () => $service->provisionTeamRole($member, $team, Role::SuperAdmin))
         ->toThrow(InvalidArgumentException::class, 'not assignable');
+    $team->users()->syncWithoutDetaching([$owner->getKey()]);
+
     expect(fn () => $service->provisionTeamRole($owner, $team, Role::Manager))
         ->toThrow(InvalidArgumentException::class, "owner's role cannot be changed");
 
